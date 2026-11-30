@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>PLG_SYSTEM_CODEMIRROR_SETTINGS</name>
+	<creationDate>2026-11-29</creationDate>
+	<author>Anton Voronkovich</author>
+	<authorEmail>djhjyrjdbx@icloud.com</authorEmail>
+	<authorUrl>https://popartdesign.ru</authorUrl>
+	<license>MIT</license>
+	<copyright>popartdesign.ru</copyright>
+	<version>0.0.1</version>
+	<description>PLG_SYSTEM_CODEMIRROR_SETTINGS_XML_DESCRIPTION</description>
+
+	<namespace path="src">Joomla\Plugin\System\CodeMirrorSettings</namespace>
+
+	<files>
+		<folder plugin="codemirror_settings">services</folder>
+		<folder>src</folder>
+		<folder>language</folder>
+	</files>
+
+	<media destination="plg_system_codemirror_settings" folder="media">
+		<folder>js</folder>
+		<folder>css</folder>
+	</media>
+
+	<languages>
+		<language tag="en-GB">language/en-GB/plg_system_codemirror_settings.ini</language>
+		<language tag="en-GB">language/en-GB/plg_system_codemirror_settings.sys.ini</language>
+		<language tag="ru-RU">language/ru-RU/plg_system_codemirror_settings.ini</language>
+		<language tag="ru-RU">language/ru-RU/plg_system_codemirror_settings.sys.ini</language>
+	</languages>
+
+	<config>
+		<fields name="params">
+			<fieldset name="basic" label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELDSET_BASIC">
+				<field
+					name="tabSize"
+					type="list"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_TABSIZE_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_TABSIZE_DESC"
+					default="4"
+					filter="integer"
+				>
+					<option value="2">2</option>
+					<option value="4">4</option>
+					<option value="8">8</option>
+				</field>
+
+				<field
+					name="useTabs"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_USETABS_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_USETABS_DESC"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="fontFamily"
+					type="list"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_FONTFAMILY_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_FONTFAMILY_DESC"
+					default="Consolas, 'Courier New', monospace"
+					filter="string"
+				>
+					<option value="'Cousine', 'SF Mono', Menlo, Consolas, monospace">Cousine</option>
+					<option value="'SF Mono', Menlo, Monaco, monospace">SF Mono</option>
+					<option value="Menlo, Monaco, 'Courier New', monospace">Menlo</option>
+					<option value="'JetBrains Mono', 'Fira Code', monospace">JetBrains Mono</option>
+					<option value="Consolas, 'Courier New', monospace">Consolas</option>
+					<option value="ui-monospace, 'Courier New', monospace">Системный моноширинный</option>
+				</field>
+
+				<field
+					name="fontSize"
+					type="list"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_FONTSIZE_LABEL"
+					default="16"
+					filter="integer"
+				>
+					<option value="12">12</option>
+					<option value="13">13</option>
+					<option value="14">14</option>
+					<option value="15">15</option>
+					<option value="16">16</option>
+					<option value="18">18</option>
+				</field>
+
+				<field
+					name="lineHeight"
+					type="list"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_LINEHEIGHT_LABEL"
+					default="1.5"
+					filter="string"
+				>
+					<option value="1.2">1.2</option>
+					<option value="1.3">1.3</option>
+					<option value="1.4">1.4</option>
+					<option value="1.5">1.5</option>
+					<option value="1.6">1.6</option>
+				</field>
+
+
+				<field
+					name="activeLineColor"
+					type="color"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_ACTIVELINE_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_ACTIVELINE_DESC"
+					default="#a4c2eb"
+					filter="color"
+				/>
+
+				<field
+					name="selectionMatchColor"
+					type="color"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_MATCHCOLOR_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_MATCHCOLOR_DESC"
+					default="#fa542f"
+					filter="color"
+				/>
+			</fieldset>
+
+			<fieldset name="advanced" label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELDSET_ADVANCED">
+				<field
+					name="indentGuides"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_INDENTGUIDES_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_INDENTGUIDES_DESC"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="bracketMatching"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_BRACKETS_LABEL"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="autoCloseTags"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_AUTOTAGS_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_AUTOTAGS_DESC"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
+					name="scrollbarStyle"
+					type="list"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_SCROLLBAR_LABEL"
+					default="native"
+					filter="string"
+				>
+					<option value="native">PLG_SYSTEM_CODEMIRROR_SETTINGS_SCROLLBAR_NATIVE</option>
+					<option value="simple">PLG_SYSTEM_CODEMIRROR_SETTINGS_SCROLLBAR_SIMPLE</option>
+					<option value="overlay">PLG_SYSTEM_CODEMIRROR_SETTINGS_SCROLLBAR_OVERLAY</option>
+				</field>
+
+				<field
+					name="saveKey"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_SAVEKEY_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_SAVEKEY_DESC"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+			</fieldset>
+		</fields>
+	</config>
+</extension>

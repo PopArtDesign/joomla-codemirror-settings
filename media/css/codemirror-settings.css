@@ -1,0 +1,62 @@
+/* CodeMirror Settings - visual layer */
+
+/* Indent guides: drawn as a repeating gradient limited to the indentation width */
+.cm-line.cmsg-indent-guide {
+	background-image: repeating-linear-gradient(
+		to right,
+		var(--cmsg-guide-color, rgba(0, 0, 0, 0.09)) 0 1px,
+		transparent 1px var(--cmsg-step, 2ch)
+	);
+	background-repeat: no-repeat;
+	background-size: var(--cmsg-indent, 0) 100%;
+	background-position: 0 0;
+}
+
+/* Scrollbar: native */
+.cmsg-editor.cmsg-scroll-native .cm-scroller {
+	scrollbar-width: auto;
+}
+
+/* Scrollbar: simple - thicker, always visible */
+.cmsg-editor.cmsg-scroll-simple .cm-scroller::-webkit-scrollbar {
+	width: 12px;
+	height: 12px;
+}
+
+.cmsg-editor.cmsg-scroll-simple .cm-scroller::-webkit-scrollbar-track {
+	background: rgba(128, 128, 128, 0.08);
+}
+
+.cmsg-editor.cmsg-scroll-simple .cm-scroller::-webkit-scrollbar-thumb {
+	background: rgba(128, 128, 128, 0.55);
+	border-radius: 6px;
+}
+
+.cmsg-editor.cmsg-scroll-simple .cm-scroller {
+	scrollbar-color: rgba(128, 128, 128, 0.55) rgba(128, 128, 128, 0.08);
+}
+
+/* Scrollbar: overlay - thin, translucent */
+.cmsg-editor.cmsg-scroll-overlay .cm-scroller::-webkit-scrollbar {
+	width: 7px;
+	height: 7px;
+}
+
+.cmsg-editor.cmsg-scroll-overlay .cm-scroller::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+.cmsg-editor.cmsg-scroll-overlay .cm-scroller::-webkit-scrollbar-thumb {
+	background: rgba(128, 128, 128, 0.35);
+	border-radius: 4px;
+}
+
+.cmsg-editor.cmsg-scroll-overlay .cm-scroller {
+	scrollbar-width: thin;
+	scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
+}
+
+/* Keep the editor usable inside the Joomla form */
+.cmsg-editor .cm-scroller {
+	overflow: auto;
+}
