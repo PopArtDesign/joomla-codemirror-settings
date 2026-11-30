@@ -41,8 +41,8 @@ final class CodeMirrorSettings extends CMSPlugin implements SubscriberInterface
 
         $doc = $app->getDocument();
 
-        // Only pages that can actually hold an editor: administration, or front-end editing.
-        if ($app->isClient('site') && !$this->shouldLoadOnSite($doc)) {
+        // CodeMirror editors only exist in the administration area.
+        if (!$app->isClient('administrator')) {
             return;
         }
 
@@ -61,15 +61,5 @@ final class CodeMirrorSettings extends CMSPlugin implements SubscriberInterface
         );
 
         $doc->addScriptOptions('plg_system_codemirror_settings', (array) $this->params->toArray());
-    }
-
-    /**
-     * On the front end the editor is only present on form/edit views.
-     */
-    private function shouldLoadOnSite(HtmlDocument $doc): bool
-    {
-        $option = $this->getApplication()->getInput()->getCmd('option', '');
-
-        return \in_array($option, ['com_content', 'com_users', 'com_config', 'com_categories'], true);
     }
 }
