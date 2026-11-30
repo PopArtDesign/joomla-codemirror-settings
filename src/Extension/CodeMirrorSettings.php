@@ -1,12 +1,5 @@
 <?php
 
-/**
- * CodeMirror Settings - restores the editor options that Joomla 5/6 dropped
- * with the move from CodeMirror 5 to CodeMirror 6.
- *
- * @license GPL-2.0-or-later
- */
-
 declare(strict_types=1);
 
 namespace Joomla\Plugin\System\CodeMirrorSettings\Extension;

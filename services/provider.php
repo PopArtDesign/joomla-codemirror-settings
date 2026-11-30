@@ -1,11 +1,5 @@
 <?php
 
-/**
- * CodeMirror Settings plugin service provider.
- *
- * @license GPL-2.0-or-later
- */
-
 declare(strict_types=1);
 
 use Joomla\CMS\Extension\PluginInterface;
