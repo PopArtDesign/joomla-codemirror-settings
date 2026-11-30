@@ -30,6 +30,12 @@
 		<language tag="ru-RU">language/ru-RU/plg_system_codemirror_settings.sys.ini</language>
 	</languages>
 
+    <updateservers>
+        <server type="extension" priority="1" name="CodeMirror Settings plugin updates">
+            https://raw.githubusercontent.com/PopArtDesign/joomla-codemirror-settings/main/update.xml
+        </server>
+    </updateservers>
+
 	<config>
 		<fields name="params">
 			<fieldset name="basic" label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELDSET_BASIC">
