@@ -2,7 +2,7 @@
 <?php
 
 const PROJECT_ROOT            = __DIR__;
-const MANIFEST_FILE           = PROJECT_ROOT . 'codemirror_settings.xml';
+const MANIFEST_FILE           = PROJECT_ROOT . '/codemirror_settings.xml';
 const UPDATE_FILE             = PROJECT_ROOT . '/update.xml';
 const GITHUB_REPO             = 'PopArtDesign/joomla-codemirror-settings';
 const CLIENT_TYPE             = 'site';
