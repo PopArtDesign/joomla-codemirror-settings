@@ -14,6 +14,7 @@ const DEFAULTS = {
   lineHeight: '1.5',
   activeLineColor: '#a4c2eb',
   selectionMatchColor: '#fa542f',
+  darkTheme: '1',
   indentGuides: '1',
   bracketMatching: '1',
   autoCloseTags: '1',
@@ -57,6 +58,31 @@ const THEMES = {
       atom: '#9872a2',
       meta: '#9aa83a',
       punct: '#d0b344',
+    },
+  },
+  default: {
+    dark: false,
+    bg: '#ffffff',
+    fg: '#24292f',
+    gutterBg: '#f6f8fa',
+    gutterFg: '#6e7781',
+    selection: '#c8e1ff',
+    cursor: '#0969da',
+    bracketsLikeTags: true,
+    tokens: {
+      keyword: '#cf222e',
+      string: '#0a3069',
+      number: '#0550ae',
+      comment: '#6e7781',
+      tag: '#116329',
+      attr: '#0550ae',
+      type: '#953800',
+      operator: '#cf222e',
+      variable: '#24292f',
+      fn: '#8250df',
+      atom: '#0550ae',
+      meta: '#116329',
+      punct: '#24292f',
     },
   },
 };
@@ -112,7 +138,7 @@ async function loadCodeMirror() {
  * ----------------------------------------------------------------------- */
 
 function buildTheme({ state, view, language, highlight }) {
-  const palette = THEMES['monokai-dimmed'];
+  const palette = isEnabled(params.darkTheme) ? THEMES['monokai-dimmed'] : THEMES.default;
   const { EditorView } = view;
   const { HighlightStyle, syntaxHighlighting } = language;
 

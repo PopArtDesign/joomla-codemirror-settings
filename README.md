@@ -15,7 +15,7 @@ Joomla's CodeMirror 6 integration is intentionally minimal: no tab-size control,
 - Native, simple or overlay scrollbars
 - `Ctrl`/`Cmd` + `S` submits the current edit form
 - `Shift` + `Tab` re-indents / reformats the selected HTML
-- Monokai Dimmed colour scheme applied to the editor
+- Optional Monokai Dimmed dark theme, light editor otherwise
 
 ## Requirements
 
@@ -46,6 +46,7 @@ No build step or npm dependencies: the plugin uses the CodeMirror 6 packages alr
 | Font | Consolas | Monospaced font stack |
 | Font size | 16 px | Editor font size |
 | Line height | 1.5 em | Editor line height |
+| Dark theme (Monokai) | Yes | Monokai Dimmed scheme; off switches to a light editor |
 | Active line colour | `#a4c2eb` | Background of the cursor line |
 | Selection match colour | `#fa542f` | Highlight of other occurrences of the selected word |
 | Indent guides | Yes | Vertical lines per indentation level |

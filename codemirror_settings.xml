@@ -112,6 +112,19 @@
 
 
 				<field
+					name="darkTheme"
+					type="radio"
+					layout="joomla.form.field.radio.switcher"
+					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_DARKTHEME_LABEL"
+					description="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_DARKTHEME_DESC"
+					default="1"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+
+				<field
 					name="activeLineColor"
 					type="color"
 					label="PLG_SYSTEM_CODEMIRROR_SETTINGS_FIELD_ACTIVELINE_LABEL"
