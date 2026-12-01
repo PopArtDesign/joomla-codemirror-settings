@@ -18,9 +18,20 @@ Joomla 5/6 **system plugin** (`system` / `codemirror_settings`) that restores Co
 - Keep frontend JS resilient: `decorate()` failures are caught so the editor keeps working; do not let optional feature errors escape.
 - Apply `.cmsg-editor` / scrollbar classes only after `dispatch()`: CodeMirror rewrites the element class list when theme styles are applied.
 - CSS hooks are `cmsg-*` classes and `--cmsg-*` custom properties.
+- Theme palettes live in `THEMES` in the JS: `params.darkTheme` selects `monokai-dimmed` or the light `default`. Both palettes must expose the same keys (`bg`, `fg`, gutter/selection/cursor colours, `tokens.*`), because `buildTheme()` reads them all.
+
+## Releases and the update feed
+
+- `codemirror_settings.xml` `<version>` is the source of truth: `update.php` reads it when called without an argument. Bump it before releasing.
+- Publish the GitHub tag/release first. `update.php` downloads `https://github.com/PopArtDesign/joomla-codemirror-settings/archive/refs/tags/vX.Y.Z.zip` and fails if that tag does not exist.
+- Run `php update.php` (or `php update.php 0.0.3` to override the manifest version) to calculate SHA-256/384/512 of the tag zip and upsert one `<update>` entry in `update.xml`. Re-running for an existing version overwrites that entry.
+- `update.xml` is the updateservers feed referenced from the manifest; keep existing `<update>` entries and let the script append new ones.
+- Never hand-edit the checksums: they cover the downloaded release zip, not the working tree. Commit the manifest version bump and `update.xml` together.
+- Each released version in `update.xml` must match a real `vX.Y.Z` tag; a missing entry means Joomla will not see the update.
 
 ## Verify
 
-- No automated checks exist. Package the repo root so `codemirror_settings.xml` is at the zip root, install/update through Joomla admin, then open an article/module editor:
+- No automated checks exist. Before packaging, run the cheap syntax checks: `php -l update.php`, `xmllint --noout codemirror_settings.xml update.xml` (if installed), and `node --check` on the ES module (copy it to a `.mjs` file first).
+- Package the repo root so `codemirror_settings.xml` is at the zip root, install/update through Joomla admin, then open an article/module editor:
   `zip -r /tmp/plg_system_codemirror_settings.zip . -x '.git/*' -x '*.zip'`
 - Check the browser console for module-import errors and confirm the editor root has `cmsg-editor`; missing CodeMirror imports fail silently server-side.
