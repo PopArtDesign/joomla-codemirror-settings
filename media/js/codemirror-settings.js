@@ -483,9 +483,26 @@ function formatHtml(source, tabSize) {
       buffer = '';
     };
 
+    // Blank lines in the source collapse to a single empty line so paragraph
+    // spacing survives reformatting without piling up white space.
+    const pushBlankLine = () => {
+      flush();
+
+      if (out.length && out[out.length - 1] !== '') {
+        out.push('');
+      }
+    };
+
     node.children.forEach((child) => {
       if (child.type === 'text') {
-        buffer += normalizeText(child.text);
+        child.text.split(/\r?\n[ \t]*\r?\n/).forEach((part, index) => {
+          if (index > 0) {
+            pushBlankLine();
+          }
+
+          buffer += normalizeText(part);
+        });
+
         return;
       }
 
