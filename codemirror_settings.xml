@@ -7,7 +7,7 @@
 	<authorUrl>https://popartdesign.ru</authorUrl>
 	<license>MIT</license>
 	<copyright>popartdesign.ru</copyright>
-	<version>0.0.2</version>
+	<version>0.0.3</version>
 	<description>PLG_SYSTEM_CODEMIRROR_SETTINGS_XML_DESCRIPTION</description>
 
 	<namespace path="src">Joomla\Plugin\System\CodeMirrorSettings</namespace>
